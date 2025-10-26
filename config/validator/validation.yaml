@@ -1,0 +1,74 @@
+
+App\Entity\Location:
+    properties:
+        city:
+            - NotBlank:
+                  message: 'City name cannot be empty.'
+                  groups: ['create', 'edit']
+            - Length:
+                  min: 2
+                  max: 255
+                  minMessage: 'City name must have at least {{ limit }} characters.'
+                  maxMessage: 'City name cannot exceed {{ limit }} characters.'
+                  groups: ['create', 'edit']
+
+        country:
+            - NotBlank:
+                  message: 'Country code cannot be empty.'
+                  groups: ['create', 'edit']
+            - Length:
+                  min: 2
+                  max: 2
+                  exactMessage: 'Country code must have exactly {{ limit }} letters (ISO format).'
+                  groups: ['create', 'edit']
+            - Regex:
+                  pattern: '/^[A-Z]{2}$/'
+                  message: 'Country code must contain two uppercase letters (e.g. PL, DE, US).'
+                  groups: ['create', 'edit']
+
+        latitude:
+            - NotBlank:
+                  message: 'Latitude cannot be empty.'
+                  groups: ['create', 'edit']
+            - Range:
+                  min: -90
+                  max: 90
+                  notInRangeMessage: 'Latitude must be between {{ min }} and {{ max }} degrees.'
+                  groups: ['create', 'edit']
+
+        longitude:
+            - NotBlank:
+                  message: 'Longitude cannot be empty.'
+                  groups: ['create', 'edit']
+            - Range:
+                  min: -180
+                  max: 180
+                  notInRangeMessage: 'Longitude must be between {{ min }} and {{ max }} degrees.'
+                  groups: ['create', 'edit']
+
+
+App\Entity\Measurement:
+    properties:
+        date:
+            - NotBlank:
+                  message: 'Date cannot be empty.'
+                  groups: ['create', 'edit']
+            - Type:
+                  type: \DateTimeInterface
+                  message: 'Date must be a valid date.'
+                  groups: ['create', 'edit']
+
+        celsius:
+            - NotBlank:
+                  message: 'Temperature is required.'
+                  groups: ['create', 'edit']
+            - Range:
+                  min: -100
+                  max: 100
+                  notInRangeMessage: 'Temperature must be between {{ min }} and {{ max }} °C.'
+                  groups: ['create', 'edit']
+
+        location:
+            - NotNull:
+                  message: 'Location must be selected.'
+                  groups: ['create', 'edit']
