@@ -20,6 +20,11 @@
             }
         </style>
     </head>
+    {% if is_granted('ROLE_USER') %}
+        <a href="{{ path('app_logout') }}">Logout</a>
+    {% else %}
+        <a href="{{ path('app_login') }}">Login</a>
+    {% endif %}
     {% for label, messages in app.flashes %}
         {% for message in messages %}
             <div class="alert alert-{{ label }} alert-dismissible fade show mt-2" role="alert">
