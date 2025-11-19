@@ -30,6 +30,9 @@ security:
             logout:
                 path: app_logout
 
+            login_throttling:
+                max_attempts: 1
+
 
             # activate different ways to authenticate
             # https://symfony.com/doc/current/security.html#the-firewall
@@ -53,12 +56,14 @@ security:
             - ROLE_MEASUREMENT_NEW
             - ROLE_MEASUREMENT_EDIT
             - ROLE_MEASUREMENT_DELETE
+            - ROLE_TEXT
 
         ROLE_USER:
             - ROLE_LOCATION_INDEX
             - ROLE_LOCATION_SHOW
             - ROLE_MEASUREMENT_INDEX
             - ROLE_MEASUREMENT_SHOW
+            - ROLE_TEXT
 
 when@test:
     security:
